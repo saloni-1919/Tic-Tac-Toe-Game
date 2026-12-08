@@ -181,7 +181,7 @@ Tic-Tac-Toe is a lightweight, client-side web application designed for GitHub Pa
 
 ## Acknowledgments
 
-`Inspired by the classic Tic-Tac-Toe game and the Minimax algorithm. Original reference materials remain the property of their respective owners.`
+Inspired by the classic Tic-Tac-Toe game and the Minimax algorithm. Original reference materials remain the property of their respective owners.
 
 ## Author
 
