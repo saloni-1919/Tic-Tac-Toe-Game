@@ -1,42 +1,149 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css" />
-    <script src="app.js"></script>
+    <meta name="description" content="Interactive Tic-Tac-Toe game with multiplayer and intelligent computer opponents.">
+    <title>Tic-Tac-Toe | Game Arena</title>
 
-    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
-    <div class="game-display flex">
+
+    <header>
+        <span class="eyebrow">THE CLASSIC GAME, REIMAGINED</span>
         <h1>TIC TAC TOE</h1>
-        <div class="game-container flex">
-            <div class="container flex">
-                <div id="1" class="box"></div>
-                <div id="2" class="box"></div>
-                <div id="3" class="box"></div>
+        <p>Think. Play. Win.</p>
+    </header>
+
+    <main class="game-layout">
+
+        <aside class="panel settings">
+            <h2>Game Settings</h2>
+
+            <label for="mode">Game Mode</label>
+            <select id="mode">
+                <option value="pvp">Player vs Player</option>
+                <option value="computer">Player vs Computer</option>
+            </select>
+
+            <div id="difficulty-container" hidden>
+                <label for="difficulty">Difficulty</label>
+
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard" selected>Hard — Minimax</option>
+                </select>
             </div>
-            <div class="container flex">
-                <div id="4" class="box"></div>
-                <div id="5" class="box"></div>
-                <div id="6" class="box"></div>
+
+            <div class="player-info">
+                <div class="player-symbol x">X</div>
+                <div>
+                    <strong>Player X</strong>
+                    <small>First turn</small>
+                </div>
             </div>
-            <div class="container flex">
-                <div id="7" class="box"></div>
-                <div id="8" class="box"></div>
-                <div id="9" class="box"></div>
+
+            <div class="player-info">
+                <div class="player-symbol o">O</div>
+                <div>
+                    <strong id="opponent-name">Player O</strong>
+                    <small id="opponent-description">Second turn</small>
+                </div>
             </div>
-        </div>
-        <div>
-            <h3>Made by Kalvian ❤️</h3>
-        </div>
-        <div class="flex" id="result">
-            <div id="message"></div>
-            <div id="button">Play again</div>
-        </div>
-    </div>
+
+            <div class="instructions">
+                <h3>How to Play</h3>
+                <p>Get three matching symbols in a row, column or diagonal to win.</p>
+            </div>
+        </aside>
+
+        <section class="panel game">
+
+            <div class="round-label" id="round-label">
+                ROUND 1
+            </div>
+
+            <div id="status" role="status" aria-live="polite">
+                Player X's turn
+            </div>
+
+            <div class="board" aria-label="Tic-Tac-Toe board">
+                <button class="box" data-index="0" aria-label="Row 1, Column 1"></button>
+                <button class="box" data-index="1" aria-label="Row 1, Column 2"></button>
+                <button class="box" data-index="2" aria-label="Row 1, Column 3"></button>
+                <button class="box" data-index="3" aria-label="Row 2, Column 1"></button>
+                <button class="box" data-index="4" aria-label="Row 2, Column 2"></button>
+                <button class="box" data-index="5" aria-label="Row 2, Column 3"></button>
+                <button class="box" data-index="6" aria-label="Row 3, Column 1"></button>
+                <button class="box" data-index="7" aria-label="Row 3, Column 2"></button>
+                <button class="box" data-index="8" aria-label="Row 3, Column 3"></button>
+            </div>
+
+            <div class="game-actions">
+                <button id="play-again" class="primary">
+                    Play Again
+                </button>
+
+                <button id="reset-game" class="secondary">
+                    Restart Round
+                </button>
+            </div>
+
+        </section>
+
+        <aside class="panel statistics">
+
+            <h2>Scoreboard</h2>
+
+            <p id="score-mode" class="muted">
+                Player vs Player
+            </p>
+
+            <div class="score-grid">
+                <div class="score-card">
+                    <span class="x">X</span>
+                    <strong id="x-score">0</strong>
+                    <small>Wins</small>
+                </div>
+
+                <div class="score-card">
+                    <span>—</span>
+                    <strong id="draw-score">0</strong>
+                    <small>Draws</small>
+                </div>
+
+                <div class="score-card">
+                    <span class="o">O</span>
+                    <strong id="o-score">0</strong>
+                    <small>Wins</small>
+                </div>
+            </div>
+
+            <div class="total-games">
+                Total completed games
+                <strong id="total-games">0</strong>
+            </div>
+
+            <h3 class="history-title">Recent Games</h3>
+
+            <div id="history"></div>
+
+            <button id="clear-stats" class="secondary">
+                Clear Statistics
+            </button>
+
+        </aside>
+
+    </main>
+
+    <footer>
+        Developed by <strong>Saloni Nathani | Kalvian</strong>
+        <p>Classic gameplay. Intelligent opponents.</p>
+    </footer>
 
 </body>
 </html>
